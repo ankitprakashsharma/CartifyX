@@ -10,6 +10,7 @@ const compat = new FlatCompat({
 });
 
 const eslintConfig = [
+  { files: ["**/*.jsx"] },
   ...compat.extends("next/core-web-vitals"),
   {
     ignores: [

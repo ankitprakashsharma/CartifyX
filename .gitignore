@@ -32,7 +32,18 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
-.env
+!.env.example
+
+.cache/
+.eslintcache
+.idea/
+.vscode/
+dist/
+*.log
+*.tmp
+*.key
+*.sqlite*
+*.db
 
 # vercel
 .vercel

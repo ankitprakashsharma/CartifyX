@@ -5,7 +5,7 @@ import Link from "next/link"
 
 export default function Cart() {
     const { cart } = useProducts()
-    const numProducts = Object.keys(cart).reduce((acc, curr, currIndex) => {
+    const numProducts = Object.keys(cart).reduce((acc, curr) => {
         const numProduct = cart[curr].quantity
         const sum = acc + parseInt(numProduct)
         return sum
@@ -14,7 +14,7 @@ export default function Cart() {
 
     return (
         <div>
-            <Link className="unstyled-button" href={'/cart'}>
+            <Link aria-label={`Cart, ${numProducts} items`} className="unstyled-button" href={'/cart'}>
                 <i className="fa-solid fa-bag-shopping"></i>
                 {numProducts > 0 && (
                     <div className="cart-num">

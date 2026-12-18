@@ -8,11 +8,10 @@ export default function Products(props) {
   const { planner, stickers } = props;
   const [portalImage, setPortalImage] = useState(null);
 
-  const { handleIncrementProduct, cart } = useProducts();
-  console.log(cart);
+  const { handleIncrementProduct } = useProducts();
 
   if (!stickers.length || !planner) {
-    return null;
+    return <p role="status">The catalog is currently unavailable.</p>;
   }
 
   return (
@@ -35,10 +34,10 @@ export default function Products(props) {
       <div className="section-container">
         <div className="section-header">
           <h2>Shop Our Selection</h2>
-          <p>From organisation or accessorization</p>
+          <p>Plan your month or personalize your gear.</p>
         </div>
 
-        <div className="planner-container">
+        <div id="planner" className="planner-container">
           <div>
             <button
               onClick={() => {
@@ -54,13 +53,13 @@ export default function Products(props) {
               Medieval Dragon Month Planner
             </p>
             <h3>
-              <span>$</span>14.99
+              <span>$</span>{(planner.prices[0].unit_amount / 100).toFixed(2)}
             </h3>
             <p>
               Step into a realm of fantasy and organization with our{" "}
               <strong>Medieval Dragon Month Planner</strong>! This
               high-resolution PNG asset combines the fierce elegance of dragons
-              with intricate medieval designs to create a planner that's not
+              with intricate medieval designs to create a planner that&apos;s not
               only functional but also a work of art. Whether you&apos;re
               jotting down quests, planning battles, or just scheduling your
               weekly grocery run, this planner is your ultimate companion.
@@ -96,7 +95,7 @@ export default function Products(props) {
           <h2>Or Collect Your Favorite Tech</h2>
           <p>Choose from our custom designed tech logos</p>
         </div>
-        <div className="sticker-container">
+        <div id="stickers" className="sticker-container">
           {stickers.map((sticker, stickerIndex) => {
             const stickerName = sticker.name;
             const stickerImgUrl = sticker.name

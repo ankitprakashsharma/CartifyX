@@ -1,11 +1,11 @@
 import Stripe from "stripe";
-import "../../../envConfig";
 
-const API_KEY = process.env.STRIPE_SECRET_KEY;
-const stripe = new Stripe(API_KEY);
-
-export async function GET(request) {
+export async function GET() {
+  if (!process.env.STRIPE_SECRET_KEY) {
+    return Response.json({ error: "Catalog unavailable" }, { status: 503 });
+  }
   try {
+    const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
     // all the active products from stripe
     const products = await stripe.products.list({ active: true });
 
@@ -33,8 +33,7 @@ export async function GET(request) {
 
     // send the combined data as JSON
     return Response.json(combinedData);
-  } catch (error) {
-    console.error("Error fetching data from stripe:", error);
+  } catch {
     return Response.json({ error: "Failed to fetch data from stripe" });
   }
 }

@@ -1,27 +1,33 @@
 import ImageBanner from "@/components/ImageBanner";
 import Products from "@/components/Products";
 
-export async function getProducts() {
-  try {
+export const dynamic = "force-dynamic";
 
-    const baseURL = process.env.NEXT_PUBLIC_BASE_URL;
-    const response = await fetch(baseURL + "/api/products");
+async function getProducts() {
+  const baseURL = process.env.NEXT_PUBLIC_BASE_URL;
+  if (!baseURL) return [];
+
+  try {
+    const response = await fetch(new URL("/api/products", baseURL));
+    if (!response.ok) return [];
     const products = await response.json();
-    return products;
-  } catch (err) {
-    console.log(err.stack);
-    console.log(err.message);
+    return Array.isArray(products) ? products : [];
+  } catch {
+    console.error("CartifyX could not load the catalog.");
     return [];
   }
 }
 
-export default async function Home(props) {
+export default async function Home() {
   const products = await getProducts();
 
   let planner = null;
   let stickers = [];
 
-  for (let product of products) {
+  for (const entry of products) {
+    const price = entry.prices?.find(item => item.id === entry.default_price);
+    if (!Number.isInteger(price?.unit_amount)) continue;
+    const product = { ...entry, prices: [price] };
     if (product.name === "Medieval Dragon Month Planner") {
       planner = product;
       continue;
@@ -31,7 +37,7 @@ export default async function Home(props) {
 
   return (
     <>
-      <ImageBanner />
+      <ImageBanner available={Boolean(planner && stickers.length)} />
       <section>
         <Products planner={planner} stickers={stickers} />
       </section>

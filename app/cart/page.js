@@ -3,10 +3,10 @@
 import { useProducts } from "@/context/ProductContext";
 import Link from "next/link";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
+import { useState } from "react";
 
 export default function CartPage() {
-  const router = useRouter();
+  const [checkoutError, setCheckoutError] = useState(false);
   const { cart, handleIncrementProduct } = useProducts();
 
   // 🛒 Calculate total cost of items in cart
@@ -35,15 +35,11 @@ export default function CartPage() {
       });
 
       const data = await response.json();
-      console.log("Checkout response:", data);
 
-      if (response.ok && data.url) {
-        router.push(data.url); // ✅ redirect to Stripe checkout
-      } else {
-        console.error("Checkout error:", data.error || "Unknown error");
-      }
-    } catch (err) {
-      console.error("Error creating checkout:", err.message);
+      if (!response.ok || !data.url) throw new Error("Checkout unavailable");
+      window.location.assign(data.url);
+    } catch {
+      setCheckoutError(true);
     }
   }
 
@@ -63,16 +59,16 @@ export default function CartPage() {
               : itemData.name
                   .replaceAll(" Sticker.png", "")
                   .replaceAll(" ", "_");
-          const imgUrl = "low_res/" + imgName + ".jpeg";
+          const imgUrl = "/low_res/" + imgName + ".jpeg";
 
           return (
             <div key={itemIndex} className="cart-item">
-              <Image src={imgUrl} alt={imgName + "-img"} />
+              <Image src={imgUrl} width={300} height={300} style={{ height: "auto" }} alt={imgName + "-img"} />
               <div className="cart-item-info">
                 <h3>{itemData.name}</h3>
                 <p>
-                  {itemData.description.slice(0, 100)}
-                  {itemData.description.length > 100 ? "..." : ""}
+                  {itemData.description?.slice(0, 100)}
+                  {itemData.description?.length > 100 ? "..." : ""}
                 </p>
                 <h4>${itemData.prices[0].unit_amount / 100}</h4>
                 <div className="quantity-container">
@@ -107,7 +103,8 @@ export default function CartPage() {
         <Link href={"/"}>
           <button>&larr; Continue shopping</button>
         </Link>
-        <button onClick={createCheckout}>Checkout &rarr;</button>
+        {checkoutError && <p role="alert">Checkout is currently unavailable.</p>}
+        <button disabled={!Object.keys(cart).length} onClick={createCheckout}>Checkout &rarr;</button>
       </div>
     </section>
   );

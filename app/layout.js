@@ -3,12 +3,11 @@ import "./fanta.css";
 import Head from "./head";
 import Link from "next/link";
 import Cart from "@/components/Cart";
-import EmailInput from "@/components/EmailInput";
 import ProductsProvider from "@/context/ProductContext";
 
 export const metadata = {
   title: "CartifyX",
-  description: "A super cool store for programmers and productivity fiends!",
+  description: "Browse developer stickers and the Medieval Dragon Month Planner at CartifyX.",
 };
 
 export default function RootLayout({ children }) {
@@ -16,7 +15,6 @@ export default function RootLayout({ children }) {
     <html lang="en">
       <Head />
       <body>
-        {/* Wrap your app content inside the provider, not html/body */}
         <ProductsProvider>
           <div id="portal" />
           <div id="app">
@@ -25,7 +23,7 @@ export default function RootLayout({ children }) {
                 <Link href={"/"}>
                   <h1>CartifyX</h1>
                 </Link>
-                <h5 className="mid-text">- Cool stuff for cool people -</h5>
+                <h5 className="mid-text">Developer stickers and planners</h5>
                 <Cart />
               </div>
             </header>
@@ -34,62 +32,15 @@ export default function RootLayout({ children }) {
             <div className="hr" />
 
             <footer>
-              <div className="email-container">
-                <h5>
-                  Get a sneak peak at new additions to the store, special
-                  offers, and so much more.
-                </h5>
-                <EmailInput />
-              </div>
-
-              <div className="links-container">
-                <div>
-                  <h3>Ankit</h3>
-                  <Link target="_blank" href={"/"}>
-                    Ankit Hub
-                  </Link>
-                  <Link target="_blank" href={"/"}>
-                    Roadmap
-                  </Link>
-                </div>
-                <div>
-                  <h3>Store</h3>
-                  <Link href={"/"}>Home</Link>
-                  <Link href={"/cart"}>Cart</Link>
-                </div>
-                <div>
-                  <h3>Support</h3>
-                  <Link href={"/contact"}>Contact</Link>
-                  <Link href={"/faq"}>FAQs</Link>
-                </div>
-              </div>
-
-              <div className="socials">
-                <p>
-                  ©{" "}
-                  <a href="https://www.ankit.com" target="_blank">
-                    Ankit
-                  </a>{" "}
-                  2025
-                  <br />
-                  Built with NextJS &{" "}
-                  <a target="_blank" href="https://www.fantacss.smoljames.com">
-                    FantaCSS
-                  </a>{" "}
-                  🔥
-                </p>
-                <div className="social-links">
-                  <Link href={"/"} target="_blank">
-                    <i className="fa-brands fa-github"></i>
-                  </Link>
-                  <Link href={"/"} target="_blank">
-                    <i className="fa-brands fa-youtube"></i>
-                  </Link>
-                  <Link href={"/"} target="_blank">
-                    <i className="fa-brands fa-linkedin"></i>
-                  </Link>
-                </div>
-              </div>
+              <nav className="links-container" aria-label="Store">
+                <Link href="/">CartifyX</Link>
+                <Link href="/cart">Cart</Link>
+              </nav>
+              <p>
+                &copy; Ankit 2025<br />
+                Built with Next.js and{" "}
+                <a href="https://www.fantacss.smoljames.com">FantaCSS</a>
+              </p>
             </footer>
           </div>
         </ProductsProvider>
